@@ -58,6 +58,7 @@ function fs_lms_theme_font_css_url(): string {
 function fs_lms_theme_style_bundle(): array {
 	$files = array(
 		'assets/css/vendor/splide-core.min.css',
+		'assets/css/woocommerce-theme.min.css',
 		'assets/css/theme.min.css',
 	);
 
@@ -96,12 +97,16 @@ add_action( 'wp_enqueue_scripts', function (): void {
 	 */
 	$handles = array(
 		'assets/css/vendor/splide-core.min.css' => 'fs-lms-theme-splide',
+		'assets/css/woocommerce-theme.min.css'  => 'fs-lms-theme-woocommerce',
 		'assets/css/theme.min.css'              => 'fs-lms-theme',
 	);
 
 	$deps = array();
 
 	foreach ( fs_lms_theme_style_bundle() as $file ) {
+		if ( 'assets/css/woocommerce-theme.min.css' === $file && FS_LMS_Theme_Performance::is_public_content_without_shop() ) {
+			continue;
+		}
 		$handle = $handles[ $file ] ?? 'fs-lms-theme-' . sanitize_key( basename( $file, '.css' ) );
 
 		wp_enqueue_style(
@@ -116,7 +121,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
 
 	$js_path = get_template_directory() . '/assets/js/theme.min.js';
 	if ( file_exists( $js_path ) ) {
-		wp_enqueue_script( 'fs-lms-theme', get_template_directory_uri() . '/assets/js/theme.min.js', array(), filemtime( $js_path ), true );
+		wp_enqueue_script( 'fs-lms-theme', get_template_directory_uri() . '/assets/js/theme.min.js', array(), filemtime( $js_path ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
 		/**
 		 * Формы (Фаза 14, src/js/forms.js) — AJAX на `admin-ajax.php`, нужен
@@ -129,6 +134,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
 		$captcha = new FS_LMS_Theme_Smart_Captcha();
 
 		wp_localize_script( 'fs-lms-theme', 'fsLmsTheme', array(
+			'assetBaseUrl'   => trailingslashit( get_template_directory_uri() . '/assets/js' ),
 			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 			'formNonce'      => wp_create_nonce( 'fs-theme-form' ),
 			/**

@@ -47,7 +47,7 @@ const paths = {
 		 * bare-шеллах плагина, где бандла темы нет).
 		 * <имя>.scss → assets/css/<имя>.min.css.
 		 */
-		standalone: [ './src/scss/fonts.scss', './src/scss/cookie-consent.scss' ],
+		standalone: [ './src/scss/fonts.scss', './src/scss/cookie-consent.scss', './src/scss/woocommerce-theme.scss' ],
 		watch: './src/scss/**/*.scss',
 	},
 	/**
@@ -150,7 +150,7 @@ const webpackConfig = {
 	mode: 'production',
 	module: { rules: [ babelRuleJs ] },
 	resolve: { extensions: [ '.js', '.json' ] },
-	output: { filename: '[name].min.js' },
+	output: { filename: '[name].min.js', chunkFilename: '[name].[contenthash:12].min.js', publicPath: '' },
 	devtool: isProduction ? false : 'source-map',
 };
 

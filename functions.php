@@ -27,6 +27,8 @@
  *   - Showcase.php — «Выпускники» и «Вузы»: записи в админке для каруселей главной
  *   - CookieConsent.php — баннер согласия на cookie, Яндекс Метрика только
  *                     после согласия (152-ФЗ)
+ *   - Performance.php — адаптивные изображения темы, отложенная карта и
+ *                     оптимизация ассетов публичного банка заданий
  */
 
 declare(strict_types=1);
@@ -35,6 +37,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-foreach ( array( 'Setup', 'Patterns', 'Assets', 'Blocks', 'Seo', 'PluginRoutes', 'SubjectPages', 'ResourcePages', 'Navigation', 'WooCommerce', 'Checkout', 'SmartCaptcha', 'SubjectCardIcons', 'ContentUpgrades', 'Forms', 'Updates', 'Showcase', 'CookieConsent' ) as $module ) {
+foreach ( array( 'Setup', 'Patterns', 'Assets', 'Blocks', 'Seo', 'PluginRoutes', 'SubjectPages', 'ResourcePages', 'Navigation', 'WooCommerce', 'Checkout', 'SmartCaptcha', 'SubjectCardIcons', 'ContentUpgrades', 'Forms', 'Updates', 'Showcase', 'CookieConsent', 'Performance' ) as $module ) {
 	require_once get_template_directory() . "/inc/{$module}.php";
 }

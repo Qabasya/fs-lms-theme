@@ -9,7 +9,7 @@
  * нового макета магазина эта функция не предусматривает.
  */
 
-import { initCarousels } from './carousels.js';
+import { initFooterMaps } from './footer-maps.js';
 import { initForms } from './forms.js';
 import { initCourseFilter } from './course-filter.js';
 import { initHeaderScroll } from './header-scroll.js';
@@ -17,7 +17,15 @@ import { initCardLinks } from './card-links.js';
 import { initCouponAccordion } from './coupon-accordion.js';
 import { initDetailsAccordion } from './details-accordion.js';
 
-initCarousels();
+// Keep Splide out of the common bundle; only load it when a carousel exists.
+// Explicit path also works when a cache plugin relocates the entry script.
+if ( window.fsLmsTheme?.assetBaseUrl ) {
+	__webpack_public_path__ = window.fsLmsTheme.assetBaseUrl;
+}
+if ( document.querySelector( '[data-fs-carousel], .fs-carousel' ) ) {
+	import( /* webpackChunkName: 'theme-carousels' */ './carousels.js' ).then( ( { initCarousels } ) => initCarousels() );
+}
+initFooterMaps();
 initForms();
 initCourseFilter();
 initHeaderScroll();
